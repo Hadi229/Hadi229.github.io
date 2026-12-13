@@ -161,7 +161,20 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* added */
+.proj .pm.quad{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:320px}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--line)}
+.strip img{width:100%;height:220px;object-fit:cover;cursor:zoom-in;background:#f4f1ea}
+.strip img.contain{object-fit:contain}
+.note{font-size:.84rem;color:var(--muted);border-left:2px solid var(--copper);padding:2px 0 2px 10px;margin-top:6px}
+.badge.prop{background:rgba(232,163,61,.12);color:var(--copper2);border-color:rgba(232,163,61,.35)}
+.gallery.stack{grid-template-columns:1fr;grid-template-rows:250px 230px;min-height:0;align-self:start}
+.gallery.stack img{height:100%;min-height:0}
+.exp{align-items:stretch}
+.gallery img.contain{object-fit:contain;background:#1b1b1b}
 </style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0f14'/><text x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23e8a33d' text-anchor='middle'>HM</text></svg>">
 </head>
 <body>
 
@@ -185,7 +198,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
     <div>
       <div class="eyebrow">Electrical Engineering · UC Santa Cruz · Class of 2027</div>
       <h1>Hadi Mirza</h1>
-      <p class="lead">I design <b>PCBs and power electronics</b>, from schematic capture in KiCad and Altium to bring-up on the bench with a scope. Currently on <b>Formula Slug's Low Voltage &amp; Power Electronics team</b>, building test hardware for the FS5 electric race car.</p>
+      <p class="lead">I design <b>PCBs and power electronics</b>, from the first schematic to bring-up on the bench with a scope. On <b>Formula Slug</b>, UCSC's electric race car team, I build power and test hardware: a load-step tester for the FS5 car and the gate-drive power stage for the FS6 inverter.</p>
       <div class="cta">
         <a class="btn primary" href="#projects">View projects</a>
         <a class="btn" href="mailto:hadim5296@gmail.com">Email</a>
@@ -193,11 +206,11 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
         <a class="btn" href="https://github.com/Hadi229" target="_blank">GitHub</a>
       </div>
       <div class="chips">
-        <span class="chip">KiCad</span><span class="chip">Altium</span><span class="chip">LTspice</span><span class="chip">PSCAD</span><span class="chip">Verilog</span><span class="chip">C / C++</span><span class="chip">Oscilloscope bring-up</span>
+        <span class="chip">KiCad</span><span class="chip">LTspice</span><span class="chip">Power electronics</span><span class="chip">Gate drive</span><span class="chip">Li-ion power</span><span class="chip">ESP32</span><span class="chip">Verilog</span><span class="chip">Oscilloscope bring-up</span>
       </div>
     </div>
     <div class="hero-media">
-      <img class="car" src="assets/img/fs-car-1.jpg" alt="Formula Slug electric race car in the shop" data-cap="Formula Slug's current car in the shop">
+      <img class="car" src="assets/img/fs-car-1.jpg" alt="Hadi wiring the Formula Slug electric race car" data-cap="Wiring on the Formula Slug car in the shop">
       <span class="tag">FORMULA SLUG · FSAE EV</span>
       <img class="me" src="assets/img/portrait.jpg" alt="Hadi Mirza">
     </div>
@@ -207,9 +220,9 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
 <div class="wrap">
   <div class="stats card" style="border-radius:0 0 var(--radius) var(--radius);border-top:0">
     <div class="stat"><div class="v">2 yrs</div><div class="l">On Formula Slug's EV electrical team</div></div>
-    <div class="stat"><div class="v">~12 A</div><div class="l">Load step for LV DC-DC testing</div></div>
-    <div class="stat"><div class="v">±20 mV</div><div class="l">Ground bounce captured at 10 ns/div</div></div>
-    <div class="stat"><div class="v">5+</div><div class="l">Boards designed &amp; fabricated</div></div>
+    <div class="stat"><div class="v">~12 A</div><div class="l">Load step: 25% of a 50 A converter</div></div>
+    <div class="stat"><div class="v">~392 mV</div><div class="l">Ground bounce measured on a board I built</div></div>
+    <div class="stat"><div class="v">~30 µA</div><div class="l">Estimated sleep current, POBO version 2</div></div>
   </div>
 </div>
 
@@ -219,8 +232,8 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
     <img class="portrait" src="assets/img/portrait.jpg" alt="Portrait of Hadi Mirza" data-cap="Hadi Mirza">
     <div>
       <div class="sec-head" style="margin-bottom:18px"><span class="num">00</span><h2>About me</h2></div>
-      <p>I'm Hadi, an Electrical Engineering senior at UC Santa Cruz. I like the part of hardware where the schematic meets reality: picking parts, laying out the board, then putting it under a scope to see whether it behaves.</p>
-      <p>Most of my time goes to <b style="color:var(--text)">Formula Slug</b>, where I design low-voltage and power-electronics hardware for our electric race car. Outside the team I build my own hardware, from a whiteboard-drawing robot to a ground-bounce detector, and I lead a 50+ member student organization on campus.</p>
+      <p>I'm Hadi, an Electrical Engineering senior at UC Santa Cruz. The part of hardware I like most is where a schematic meets reality: picking parts, laying out the board, then putting it under a scope to see if it does what the math said it would.</p>
+      <p>Most of my time goes to <b style="color:var(--text)">Formula Slug</b>, where I work on power electronics for our electric race car. On my own time I design boards end to end: a battery-powered pillow alarm, a controller for a whiteboard-drawing robot, and a board that makes ground bounce visible on a scope. I also lead a 50+ member student organization on campus.</p>
       <div class="facts"><span class="chip">📍 Santa Cruz / Bay Area</span><span class="chip">🎓 B.S. EE, June 2027</span><span class="chip">🇺🇸 US Citizen</span></div>
     </div>
   </div>
@@ -235,22 +248,18 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
         <div class="role-top"><h3>Electrical Team Member, Low Voltage &amp; Power Electronics</h3></div>
         <div class="role-top"><div class="org">Formula Slug · UC Santa Cruz FSAE Electric</div><span class="date">Oct 2024 – Present</span></div>
         <ul class="bul">
-          <li>Design LV and power-electronics hardware in <b>KiCad</b> for the team's electric race car, following the team's FS-LV schematic standards (left-to-right signal flow, top-to-bottom power flow, global power flags, templated title blocks).</li>
-          <li>Leading design of the <b>FS5 Load Slammer</b>, a switch-mode load-step tester that pulls a ~12 A step (25% of a 50 A converter) to measure the transient response of the team's 12 V DC-DC converter; schematic and 2-layer PCB complete, now in testing.</li>
-          <li>Contributed to <b>BMS and shutdown-circuit</b> schematics and wiring for safe emergency shutdown and FSAE rules compliance.</li>
-          <li>Developing an <b>in-helmet driver audio</b> board (MAX98357A I²S Class-D amplifier + condenser mic) to support driver-to-pit radio communication.</li>
-          <li>Component selection and sourcing from datasheets (DigiKey/Mouser), BOM upkeep, and design reviews with the PE lead.</li>
+          <li>Leading KiCad design of the <b>FS5 Load Slammer</b>, a ~12 A load-step tester (25% of rating) that measures the transient response of the team's 12 V, 50 A DC-DC converter. Schematic and 2-layer PCB done, now in testing (<a href="#load-slammer" style="color:var(--copper2)">details below</a>).</li>
+          <li>Replaced an earlier closed-loop linear op-amp design with <b>hard switching</b> after calculating up to ~240 W of linear-mode MOSFET dissipation, keeping the FET inside its safe operating area.</li>
+          <li>Designing the <b>gate-drive power stage</b> for a custom <b>dual hub-motor inverter</b> for the upcoming FS6 car, including a <b>single flyback supply</b> to replace six $20 isolated modules.</li>
         </ul>
-        <div class="tags"><span class="tag2">KiCad 10</span><span class="tag2">Power Electronics</span><span class="tag2">BMS / Shutdown</span><span class="tag2">Design Reviews</span><span class="tag2">Git</span></div>
+        <div class="tags"><span class="tag2">KiCad 10</span><span class="tag2">Power electronics</span><span class="tag2">Gate drive</span><span class="tag2">Design reviews</span></div>
       </div>
-      <div class="gallery">
+      <div class="gallery" style="grid-template-columns:1fr">
         <img src="assets/img/fs-car-2.jpg" alt="Formula Slug car cockpit and roll hoop" data-cap="Formula Slug car: cockpit and main hoop">
-        <img src="assets/img/fs-helmet-audio.jpg" alt="In-helmet audio prototype enclosure" data-cap="In-helmet driver audio prototype on the car">
       </div>
     </div>
   </div>
 </section>
-
 <!-- LOAD SLAMMER -->
 <section id="load-slammer" class="alt">
   <div class="wrap">
@@ -266,7 +275,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
           <div class="spec"><div class="v">48.5 × 42 mm</div><div class="l">2-layer PCB</div></div>
         </div>
         <ul class="bul">
-          <li><b>Switch-mode design:</b> started as an op-amp loop running the MOSFET in its linear region; after review with the PE lead I switched to running it fully on or off, which avoids putting up to ~240 W into the MOSFET in linear mode and keeps it inside its safe operating area.</li>
+          <li><b>Switch-mode design:</b> started as an op-amp loop running the MOSFET in its linear region; after a design review I switched to running it fully on or off, which avoids putting up to ~240 W into the MOSFET in linear mode and keeps it inside its safe operating area.</li>
           <li><b>Power stage:</b> a 1 &Omega;, 100 W thick-film resistor (Ohmite TEH100) sets the step at 12 V / 1.007 &Omega; &asymp; 11.9 A; a TI CSD19536KTT (100 V, 2.4 m&Omega; max) does the switching, driven by a UCC27511A gate driver (4 A source / 8 A sink).</li>
           <li><b>Measurement:</b> 4-terminal 5 m&Omega; shunt gives 5 mV/A (&asymp;60 mV at 12 A) to a BNC for the scope; signal and power ground meet at a single net tie, and a bottom-layer ground pour sits under the sense trace.</li>
           <li><b>Layout:</b> the 12 A loop runs on the top layer with its 3 mm return directly underneath on the bottom layer to keep loop inductance low; 0 DRC errors.</li>
@@ -298,70 +307,75 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
         </div>
         <div class="pb">
           <span class="badge">● FIRST DRAWING TEST · 9/12/26</span>
-          <div class="meta"><h3>Whiteboard CNC Drawing Robot</h3><span class="date">2026 – Present</span></div>
-          <p>A 2-axis plotter, built like a 3D-printer gantry, that writes and draws on a full-size whiteboard. Above: its first drawing test.</p>
+          <div class="meta"><h3>Whiteboard CNC Drawing Robot</h3><span class="date">Summer 2026 – Present</span></div>
+          <p>A 2-axis plotter, built like a 3D-printer gantry, that writes and draws on a full-size whiteboard. Version 1 runs on an Arduino and off-the-shelf drivers. Version 2 is my own controller board.</p>
           <ul class="bul">
-            <li>X-Y gantry on linear rails with belt-driven stepper motors and 3D-printed frame parts.</li>
-            <li>Dual-pen carriage switches between two markers to draw multi-color text and shapes.</li>
-            <li>C/C++ firmware on Arduino driving the steppers through external drivers.</li>
-            <li>Next: a custom PCB to consolidate power and control, and image-to-toolpath conversion.</li>
+            <li>X-Y gantry on linear rails with belt-driven steppers and a dual-pen carriage for two-color drawing; C/C++ firmware drives the motors.</li>
+            <li>Designed a 160 × 100 mm <b>controller PCB</b>: ESP32, four <b>TMC2209</b> drivers on one shared UART (addresses 0 to 3), and a buck + LDO for logic power.</li>
+            <li>A <b>hardware E-stop</b> cuts motor power through a P-FET high-side switch, while the ESP32 stays on and senses that motor power is gone.</li>
+            <li>Two X motors with their own limit switches let the gantry square itself every time it homes.</li>
           </ul>
-          <div class="tags"><span class="tag2">C/C++</span><span class="tag2">Arduino</span><span class="tag2">Stepper control</span><span class="tag2">3D printing</span><span class="tag2">Kinematics</span></div>
+          <div class="tags"><span class="tag2">KiCad</span><span class="tag2">ESP32</span><span class="tag2">TMC2209</span><span class="tag2">C/C++</span><span class="tag2">Stepper control</span></div>
         </div>
       </article>
+      <div class="card strip reveal" style="grid-column:1/-1">
+        <img src="assets/img/robot-pcb-3d.jpg" alt="KiCad 3D view of the robot controller board" data-cap="Version 2 controller board, KiCad 3D view: 160 × 100 mm, four driver sockets along the edge, ESP32 and USB-C on the opposite side">
+        <img class="contain" src="assets/img/robot-power-sch.jpg" alt="Robot controller power schematic" data-cap="Power sheet: 24 V or 6S battery inputs OR'd with Schottky diodes, fuse and TVS, and the E-stop motor rail switch">
+      </div>
 
       <article class="card proj reveal">
-        <div class="pm three">
-          <img src="assets/img/gb-setup.jpg" alt="Assembled ground bounce detector PCB" data-cap="Ground Bounce Detector: assembled, hand-soldered board">
-          <img src="assets/img/gb-reading.jpg" alt="Oscilloscope showing ground bounce" data-cap="Measured ground bounce: ~±20 mV ringing at 10 ns/div">
-          <img src="assets/img/gb-layout.jpg" alt="Altium PCB layout" data-cap="Altium layout">
+        <div class="pm quad">
+          <img src="assets/img/gb-setup.jpg" alt="Assembled ground bounce detector PCB" data-cap="Assembled, hand-soldered board with SMA test points">
+          <img src="assets/img/gb-scope.jpg" alt="Oscilloscope showing ground bounce" data-cap="19.6 mV on the scope through a 20:1 divider, so about 392 mV of ground bounce on the chip">
+          <img class="contain" src="assets/img/gb-schematic.jpg" alt="Ground bounce detector schematic" style="background:#fff" data-cap="Schematic: power supply, flip-flop that switches three 20 pF loads at once, inverter delay chain, and SMA measurement points">
+          <img src="assets/img/gb-layout.jpg" alt="Ground bounce detector PCB layout" data-cap="2-layer layout, 57 × 47 mm, ground pours on both sides">
         </div>
         <div class="pb">
-          <div class="meta"><h3>Ground Bounce &amp; EMI Detector</h3><span class="date">Summer 2026</span></div>
-          <p>A 2-layer board built to provoke and measure ground bounce from simultaneously switching logic, then capture it on a 500 MHz scope.</p>
+          <div class="meta"><h3>Ground Bounce Detector</h3><span class="date">Summer 2026</span></div>
+          <p>When many outputs switch at once, their current rushes through the package's bond wires and the chip's internal ground jumps by L·di/dt. My partner and I built a board to make that happen on purpose and measure it.</p>
           <ul class="bul">
-            <li>Designed in Altium; SMA probe points for 50 Ω scope inputs.</li>
-            <li>Hand-soldered SMD parts; captured ~±20 mV of ground ringing on a 5 V, 1 MHz edge.</li>
+            <li>I drew the schematic, routed the 2-layer board and hand-soldered every part.</li>
+            <li>A flip-flop drives three 20 pF loads together; a quiet output tied low shows the internal ground bouncing.</li>
+            <li>Measured <b>~392 mV</b> of bounce (19.6 mV through a 20:1 divider), which points to about <b>19 nH</b> of package inductance against our 413 mV prediction.</li>
           </ul>
-          <div class="tags"><span class="tag2">Altium</span><span class="tag2">Signal integrity</span><span class="tag2">Soldering</span><span class="tag2">ECE 173</span></div>
+          <div class="tags"><span class="tag2">Signal integrity</span><span class="tag2">PCB design</span><span class="tag2">Soldering</span><span class="tag2">ECE 173</span></div>
         </div>
       </article>
 
       <article class="card proj reveal">
         <div class="pm two diag">
-          <img src="assets/img/rover-block.jpg" alt="AtmoSense Rover system architecture block diagram" data-cap="System architecture: inputs → processing → control → outputs, with the interface on every connection">
-          <img src="assets/img/rover-layout.jpg" alt="AtmoSense Rover physical layout diagram" data-cap="Physical layout: operating environment, rover top view and side view with the scissor-lift sensing head">
+          <img src="assets/img/rover-block.jpg" alt="Proposed rover system architecture block diagram" data-cap="Proposed system architecture: inputs, processing, control and outputs, with the interface on every connection">
+          <img src="assets/img/rover-layout.jpg" alt="Proposed rover physical layout diagram" data-cap="Proposed physical layout: operating environment, rover top view and side view with the scissor-lift sensing head">
         </div>
         <div class="pb">
+          <span class="badge prop">● PROPOSED DESIGN · NOT YET BUILT</span>
           <div class="meta"><h3>Autonomous Gas-Mapping Robot</h3><span class="date">Fall 2026 – Present</span></div>
-          <p>Senior capstone, industry-sponsored. Our team is building a robot that autonomously surveys an area and produces a map of gas concentration.</p>
+          <p>Senior capstone, sponsored by Atmosense. Our team is designing a rover that would patrol a cold storage room on its own, sample the air at several heights, and map every reading so leaks show up early.</p>
           <ul class="bul">
-            <li>Contributing to the sensor board hardware in KiCad.</li>
-            <li>Working on MCU selection, power budgeting, and the low-noise analog front-end for the gas sensor, with datasheet-driven part selection and team design reviews before layout.</li>
-            <li>Drew the system architecture and physical layout (above, click to zoom): ESP32-C6 sensing firmware over I²C/UART, a Raspberry Pi running Python + SLAM, and a scissor lift that raises a 360° LiDAR and sensing head from floor level to breathing height.</li>
+            <li>Created the team's proposed concept, physical layout and system architecture (above, click to zoom): ESP32 sensing board, a Raspberry Pi running SLAM, and a scissor lift that raises the LiDAR and sensor head to breathing height.</li>
+            <li>Now porting the sponsor's ozone-sensing board from an Adafruit ItsyBitsy M0 to an <b>ESP32-C6</b> to add Wi-Fi and Bluetooth.</li>
           </ul>
-          <div class="tags"><span class="tag2">KiCad</span><span class="tag2">Mixed-signal</span><span class="tag2">Power budgeting</span><span class="tag2">System architecture</span><span class="tag2">ECE 129</span></div>
+          <div class="tags"><span class="tag2">System architecture</span><span class="tag2">ESP32-C6</span><span class="tag2">ECE 129</span></div>
         </div>
       </article>
 
       <article class="card proj reveal">
         <div class="pm three">
-          <img src="assets/img/pobo-rev2-exploded.jpg" alt="Exploded 3D render of POBO Rev 2: lid, populated PCB, base with battery and motors" data-cap="Rev 2 exploded view from CAD: flexure-button lid, 59 × 37 mm board, base with the 1000 mAh LiPo and two coin motors">
-          <img src="assets/img/pobo-rev2-pcb.jpg" alt="POBO Rev 2 PCB top layer rendered from Gerbers" data-cap="Rev 2 board, top layer rendered from the Gerbers: ESP32-C3 module at right with the antenna keep-out at the board edge">
-          <img src="assets/img/pobo-pcb.jpg" alt="Fabricated POBO Rev 1 carrier PCB" data-cap="Rev 1: fabricated ESP32 DevKit carrier board (JLCPCB), the starting point for the redesign">
+          <img src="assets/img/pobo-rev2-exploded.jpg" alt="Exploded 3D render of POBO version 2: lid, populated PCB, base with battery and motors" data-cap="Version 2 exploded view: flexure-button lid, 59 × 37 mm board, base with the 1000 mAh LiPo and two coin motors">
+          <img src="assets/img/pobo-v2-3d.jpg" alt="POBO version 2 PCB in KiCad 3D view" data-cap="Version 2 board in KiCad 3D view: ESP32-C3 module with the antenna at the board edge">
+          <img src="assets/img/pobo-pcb.jpg" alt="Fabricated POBO version 1 carrier PCB" data-cap="Version 1: fabricated ESP32 dev kit carrier board, the starting point for the redesign">
         </div>
         <div class="pb">
-          <span class="badge">● REV 2 DESIGN COMPLETE · BOARDS NOT YET ORDERED</span>
+          <span class="badge">● VERSION 2 DESIGN COMPLETE · BOARDS NOT YET ORDERED</span>
           <div class="meta"><h3>POBO: Silent Haptic Pillow Alarm</h3><span class="date">Fall 2026 – Present</span></div>
-          <p>A wake-up alarm that vibrates your pillow instead of making noise, so roommates and partners keep sleeping. A phone sets the alarm over Bluetooth; the block keeps time and wakes you on its own.</p>
+          <p>My alarm kept waking my roommates, so I built one that vibrates your pillow instead. A phone sets the alarm over Bluetooth, and the board keeps time and wakes you on its own.</p>
           <ul class="bul">
-            <li>Rev 1: ESP32 DevKit carrier board with a TP4056 charger, fabricated through JLCPCB, plus a breadboard prototype.</li>
-            <li>A design review of Rev 1 found the AMS1117 regulator would brown out on a LiPo, the board idled at several mA, and the internal clock could drift minutes overnight.</li>
-            <li>Rev 2: a 59 × 37 mm 2-layer board with an ESP32-C3 module, MCP73831 charger, DW01A + FS8205A cell protection, a 2 µA RT9080 regulator, a 32.768 kHz crystal and a LIS2DH12 accelerometer for a sleep score. About 30 µA asleep, roughly 6 weeks per charge (estimated).</li>
-            <li>AO3400A low-side driver with a flyback diode runs two coin motors. Pinouts checked against datasheets; autorouted with Freerouting, DRC clean.</li>
-            <li>64 × 42 × 20 mm snap-fit PETG enclosure with a flexure stop button, checked for interference in CAD.</li>
+            <li>Version 1: an ESP32 dev kit carrier board with a TP4056 charger, fabricated through JLCPCB.</li>
+            <li>Reviewing it like a real product showed three problems: the AMS1117 regulator would brown out on a LiPo, it idled at a few mA, and its clock drifted minutes overnight.</li>
+            <li>Version 2 fixes each one: a 2 µA RT9080 regulator with a USB power path, a 32.768 kHz crystal, and an ESP32-C3 that sleeps at about <b>30 µA</b> (estimated). It adds MCP73831 charging, DW01A + FS8205A cell protection and a LIS2DH12 accelerometer for a sleep score.</li>
+            <li>Why it matters: at 30 µA a 1000 mAh cell could idle for years, so battery life now depends on alarms and Bluetooth, estimated at about 6 weeks per charge.</li>
           </ul>
-          <div class="tags"><span class="tag2">KiCad</span><span class="tag2">ESP32-C3</span><span class="tag2">BLE</span><span class="tag2">Li-ion protection</span><span class="tag2">Low-power design</span><span class="tag2">CadQuery / Onshape</span><span class="tag2">3D printing</span></div>
+          <div class="tags"><span class="tag2">KiCad</span><span class="tag2">ESP32-C3</span><span class="tag2">BLE</span><span class="tag2">Li-ion protection</span><span class="tag2">Low-power design</span><span class="tag2">3D printing</span></div>
         </div>
       </article>
 
@@ -372,10 +386,10 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
         </div>
         <div class="pb">
           <div class="meta"><h3>Real-Time VGA Game in Hardware</h3><span class="date">Fall 2025</span></div>
-          <p>A video game implemented entirely in logic on a Xilinx Artix-7 FPGA: no CPU, no software.</p>
+          <p>A video game built entirely in logic on a Xilinx Artix-7 FPGA for CSE 100: no CPU and no software.</p>
           <ul class="bul">
-            <li>VGA controller with precise sync timing for 640×480 at 60 Hz.</li>
-            <li>Hierarchical FSMs for game logic and pixel generation in structural Verilog.</li>
+            <li>VGA controller with sync timing for 640×480 at 60 Hz.</li>
+            <li>Hierarchical FSMs in structural Verilog for game logic and pixel generation.</li>
           </ul>
           <div class="tags"><span class="tag2">Verilog</span><span class="tag2">Vivado</span><span class="tag2">Artix-7</span><span class="tag2">FSMs</span></div>
         </div>
@@ -394,10 +408,10 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
       <div class="card course now reveal"><span class="code">ECE 172 <span class="now-pill">NOW</span></span><h4>Advanced Analog Integrated Circuits</h4><p>MOSFET models, single-stage and differential amplifiers, current mirrors, frequency response.</p><div class="tools"><span>LTspice</span><span>PSpice</span><span>SPICE models</span></div></div>
       <div class="card course now reveal"><span class="code">ECE 175 / 175L <span class="now-pill">NOW</span></span><h4>Energy Generation &amp; Control + Lab</h4><p>Three-phase power, transformers, synchronous machines, transmission lines, power flow, faults.</p><div class="tools"><span>PSCAD/EMTDC</span><span>PowerWorld</span><span>MATLAB/Simulink</span></div></div>
       <div class="card course now reveal"><span class="code">ECE 129A–C <span class="now-pill">NOW</span></span><h4>Senior Capstone Project</h4><p>Year-long, industry-sponsored team project: an autonomous robot that maps gas concentration across an area.</p><div class="tools"><span>Systems design</span><span>Gantt planning</span><span>Design reviews</span></div></div>
-      <div class="card course reveal"><span class="code">ECE 173</span><h4>High-Speed Digital Design</h4><p>Transmission lines, terminations, ground bounce, crosstalk, grounding, shielding, and EMC.</p><div class="tools"><span>Altium</span><span>Oscilloscope</span><span>SI/EMI</span></div></div>
+      <div class="card course reveal"><span class="code">ECE 173</span><h4>High-Speed Digital Design</h4><p>Transmission lines, terminations, ground bounce, crosstalk, grounding, shielding, and EMC.</p><div class="tools"><span>PCB design</span><span>Oscilloscope</span><span>SI/EMI</span></div></div>
       <div class="card course reveal"><span class="code">ECE 171 / 171L</span><h4>Analog Electronics + Lab</h4><p>BJT and MOSFET amplifier design, biasing, op-amp circuits, and bench characterization.</p><div class="tools"><span>PSpice</span><span>Keysight scopes</span><span>Breadboarding</span></div></div>
       <div class="card course reveal"><span class="code">ECE 101 / 101L</span><h4>Signals &amp; Systems + Lab</h4><p>LTI systems, convolution, Fourier and Laplace transforms, sampling and modulation.</p><div class="tools"><span>MATLAB</span><span>Python</span></div></div>
-      <div class="card course reveal"><span class="code">CSE 100 / 100L</span><h4>Logic Design + Lab</h4><p>Combinational and sequential logic, FSMs, counters, LFSRs, timing, capped by the VGA game.</p><div class="tools"><span>Verilog</span><span>Vivado</span><span>Basys 3</span></div></div>
+      <div class="card course reveal"><span class="code">CSE 100 / 100L</span><h4>Logic Design + Lab</h4><p>Combinational and sequential logic, FSMs, counters, LFSRs, timing, capped by the VGA game above.</p><div class="tools"><span>Verilog</span><span>Vivado</span><span>Basys 3</span></div></div>
       <div class="card course reveal"><span class="code">CSE 13S</span><h4>Computer Systems &amp; C Programming</h4><p>C in a Unix environment, memory management, data structures, testing and debugging.</p><div class="tools"><span>C</span><span>Linux</span><span>Make</span><span>Git</span></div></div>
       <div class="card course reveal"><span class="code">CSE 12</span><h4>Computer Systems &amp; Assembly Language</h4><p>Number representation, computer organization, and assembly-level programming.</p><div class="tools"><span>RISC-V</span><span>Assembly</span></div></div>
     </div>
@@ -410,10 +424,10 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
   <div class="wrap">
     <div class="sec-head reveal"><span class="num">05</span><h2>Skills</h2></div>
     <div class="skills">
-      <div class="card skill reveal"><h4>Hardware Design</h4><ul><li>PCB design: KiCad, Altium</li><li>Signal integrity &amp; grounding</li><li>Power electronics &amp; MOSFET drive</li><li>Analog circuit design</li><li>Li-ion charging &amp; battery systems</li></ul></div>
+      <div class="card skill reveal"><h4>Hardware Design</h4><ul><li>PCB design: KiCad</li><li>Signal integrity &amp; grounding</li><li>Power electronics, MOSFET &amp; gate drive</li><li>Analog circuit design</li><li>Li-ion charging &amp; protection</li></ul></div>
       <div class="card skill reveal"><h4>Simulation</h4><ul><li>LTspice / PSpice</li><li>PSCAD / EMTDC</li><li>PowerWorld</li><li>MATLAB / Simulink</li></ul></div>
       <div class="card skill reveal"><h4>Lab &amp; Fab</h4><ul><li>Oscilloscopes, function generators, DMMs</li><li>SMD &amp; through-hole soldering</li><li>Board bring-up &amp; debug</li><li>Gerbers / JLCPCB ordering</li><li>3D printing, Onshape</li></ul></div>
-      <div class="card skill reveal"><h4>Code &amp; Digital</h4><ul><li>C, C++, Python</li><li>Verilog, Vivado (Artix-7)</li><li>Arduino, ESP32, STM32</li><li>RISC-V assembly</li><li>Git</li></ul></div>
+      <div class="card skill reveal"><h4>Code &amp; Digital</h4><ul><li>C, C++, Python</li><li>Verilog, Vivado (Artix-7)</li><li>Arduino, ESP32</li><li>RISC-V assembly</li><li>Git</li></ul></div>
     </div>
   </div>
 </section>
@@ -421,7 +435,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
 <!-- CONTACT -->
 <section class="contact alt" style="border-bottom:0">
   <div class="wrap reveal">
-    <div class="eyebrow">Open to Summer 2027 internships &amp; new-grad roles</div>
+    <div class="eyebrow">Open to full-time roles starting June 2027</div>
     <h2 style="margin-top:10px">Let's build something.</h2>
     <p class="muted">I'm looking for hardware, PCB, and power-electronics roles. The fastest way to reach me is email.</p>
     <div class="cta">
