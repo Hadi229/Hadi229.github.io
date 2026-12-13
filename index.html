@@ -250,7 +250,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
         <div class="role-top"><h3>Electrical Team Member, Low Voltage &amp; Power Electronics</h3></div>
         <div class="role-top"><div class="org">Formula Slug · UC Santa Cruz FSAE Electric</div><span class="date">Oct 2024 – Present</span></div>
         <ul class="bul">
-          <li>Leading KiCad design of the <b>FS5 Load Slammer</b>, a ~12 A load-step tester (25% of rating) that measures the transient response of the team's 12 V, 50 A DC-DC converter. Schematic and 2-layer PCB done, now in testing (<a href="#load-slammer" style="color:var(--copper2)">details below</a>).</li>
+          <li>Leading KiCad design of the <b>FS5 Load Slammer</b>, a ~12 A load-step tester (25% of rating) that measures the transient response of the team's 12 V, 50 A DC-DC converter. Schematic and 2-layer PCB done; boards get ordered over winter break (<a href="#load-slammer" style="color:var(--copper2)">details below</a>).</li>
           <li>Replaced an earlier closed-loop linear op-amp design with <b>hard switching</b> after calculating up to ~240 W of linear-mode MOSFET dissipation, keeping the FET inside its safe operating area.</li>
           <li>Designing the <b>gate-drive power stage</b> for a custom <b>dual hub-motor inverter</b> for the upcoming FS6 car, including a <b>single flyback supply</b> to replace six $20 isolated modules.</li>
         </ul>
@@ -268,7 +268,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
     <div class="sec-head reveal"><span class="num">02</span><h2>Featured: FS5 Load Slammer</h2></div>
     <div class="card feature reveal">
       <div class="body">
-        <span class="badge">● CURRENTLY TESTING · SWITCH-MODE PCB</span>
+        <span class="badge">● PCB DESIGN COMPLETE · FAB OVER WINTER BREAK · SWITCH-MODE PCB</span>
         <h3>A ~12 A load-step tester for Formula Slug's 12 V DC-DC converter</h3>
         <p class="muted" style="margin-top:10px">A load slammer suddenly yanks a large, fast current step out of a power supply so you can watch on a scope how well it holds regulation. I designed ours in KiCad for the FS5 car's 12 V DC-DC converter: each step is 25% of the converter's 50 A rating, so with an electronic load holding 0 A or 37.5 A it tests the 0→25% and 75→100% steps.</p>
         <div class="specs">
@@ -290,7 +290,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
     <div class="subgrid reveal">
       <div class="card"><img src="assets/img/loadslammer-schematic.jpg" alt="Earlier Rev 3 linear-mode schematic" data-cap="Earlier Rev 3 schematic: op-amp linear control loop, replaced by the switch-mode design"><p>Earlier Rev 3: an op-amp loop ran the MOSFET in its linear region. Replaced by the switch-mode design after review.</p></div>
       <div class="card"><img src="assets/img/loadslammer-kicad-layout.jpg" style="object-fit:contain;background:#001023" alt="KiCad PCB layout of the Load Slammer, top copper in red and bottom copper in blue" data-cap="KiCad layout: top copper (red) over the bottom layer (blue). The 3 mm return runs on the bottom layer directly under the 12 A path, inside a GND pour"><p>KiCad layout, top copper in red over the bottom layer in blue. The 3 mm return runs directly under the 12 A path to keep loop inductance low.</p></div>
-      <div class="card" style="padding:18px"><h4 style="margin-bottom:10px">Test setup</h4><ul class="bul" style="font-size:.88rem"><li>12 V DC-DC converter (50 A) as the device under test</li><li>Electronic load holds the 0 A or 37.5 A baseline</li><li>Function generator triggers 1 ms pulses; scope reads V<sub>out</sub> and the 5 mV/A current signal</li></ul><h4 style="margin:16px 0 10px">Now / next</h4><ul class="bul" style="font-size:.88rem"><li>Testing: capture the 0&rarr;25% and 75&rarr;100% load steps</li><li>Measure the voltage dip and recovery time</li><li>Decide on a heatsink for longer or faster pulses</li></ul></div>
+      <div class="card" style="padding:18px"><h4 style="margin-bottom:10px">Test setup</h4><ul class="bul" style="font-size:.88rem"><li>12 V DC-DC converter (50 A) as the device under test</li><li>Electronic load holds the 0 A or 37.5 A baseline</li><li>Function generator triggers 1 ms pulses; scope reads V<sub>out</sub> and the 5 mV/A current signal</li></ul><h4 style="margin:16px 0 10px">Now / next</h4><ul class="bul" style="font-size:.88rem"><li>Order and assemble the boards over winter break</li><li>Capture the 0&rarr;25% and 75&rarr;100% load steps</li><li>Measure the voltage dip and recovery time</li><li>Decide on a heatsink for longer or faster pulses</li></ul></div>
     </div>
   </div>
 </section>
@@ -368,11 +368,11 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
           <img src="assets/img/pobo-pcb.jpg" alt="Fabricated POBO version 1 carrier PCB" data-cap="Version 1: fabricated ESP32 dev kit carrier board, the starting point for the redesign">
         </div>
         <div class="pb">
-          <span class="badge">● VERSION 2 DESIGN COMPLETE · BOARDS NOT YET ORDERED</span>
+          <span class="badge">● VERSION 2 DESIGN COMPLETE · ENCLOSURE BUILT · BOARDS ORDERED OVER WINTER BREAK</span>
           <div class="meta"><h3>POBO: Silent Haptic Pillow Alarm</h3><span class="date">Fall 2026 – Present</span></div>
           <p>My alarm kept waking my roommates, so I built one that vibrates your pillow instead. A phone sets the alarm over Bluetooth, and the board keeps time and wakes you on its own.</p>
           <ul class="bul">
-            <li>Version 1: an ESP32 dev kit carrier board with a TP4056 charger, fabricated through JLCPCB.</li>
+            <li>Version 1: an ESP32 dev kit carrier board with a TP4056 charger, prototyped on a breadboard and fabricated through JLCPCB.</li>
             <li>Reviewing it like a real product showed three problems: the AMS1117 regulator would brown out on a LiPo, it idled at a few mA, and its clock drifted minutes overnight.</li>
             <li>Version 2 fixes each one: a 2 µA RT9080 regulator with a USB power path, a 32.768 kHz crystal, and an ESP32-C3 that sleeps at about <b>30 µA</b> (estimated). It adds MCP73831 charging, DW01A + FS8205A cell protection and a LIS2DH12 accelerometer for a sleep score.</li>
             <li>Why it matters: at 30 µA a 1000 mAh cell could idle for years, so battery life now depends on alarms and Bluetooth, estimated at about 6 weeks per charge.</li>
@@ -428,7 +428,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
     <div class="skills">
       <div class="card skill reveal"><h4>Hardware Design</h4><ul><li>PCB design: KiCad, Altium</li><li>Signal integrity &amp; grounding</li><li>Power electronics, MOSFET &amp; gate drive</li><li>Analog circuit design</li><li>Li-ion charging &amp; protection</li></ul></div>
       <div class="card skill reveal"><h4>Simulation</h4><ul><li>LTspice / PSpice</li><li>PSCAD / EMTDC</li><li>PowerWorld</li><li>MATLAB / Simulink</li></ul></div>
-      <div class="card skill reveal"><h4>Lab &amp; Fab</h4><ul><li>Oscilloscopes, function generators, DMMs</li><li>SMD &amp; through-hole soldering</li><li>Board bring-up &amp; debug</li><li>Gerbers / JLCPCB ordering</li><li>3D printing, Onshape</li></ul></div>
+      <div class="card skill reveal"><h4>Lab &amp; Fab</h4><ul><li>Oscilloscopes, function generators, DMMs</li><li>SMD &amp; through-hole soldering</li><li>Board bring-up &amp; debug</li><li>Gerber and BOM generation</li><li>3D printing, Onshape</li></ul></div>
       <div class="card skill reveal"><h4>Code &amp; Digital</h4><ul><li>C, C++, Python</li><li>Verilog, Vivado (Artix-7)</li><li>Arduino, ESP32</li><li>RISC-V assembly</li><li>Git</li></ul></div>
     </div>
   </div>
