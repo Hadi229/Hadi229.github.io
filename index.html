@@ -390,8 +390,8 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
           <div class="meta"><h3>Real-Time VGA Game in Hardware</h3><span class="date">Fall 2025</span></div>
           <p>A video game built entirely in logic on a Xilinx Artix-7 FPGA for CSE 100: no CPU and no software.</p>
           <ul class="bul">
-            <li>VGA controller with sync timing for 640×480 at 60 Hz.</li>
-            <li>Hierarchical FSMs in structural Verilog for game logic and pixel generation.</li>
+            <li>VGA controller in Verilog with 640×480 at 60 Hz sync timing, verified with zero sync and color errors in simulation.</li>
+            <li>Designed a game-state FSM, motion and collision logic stepped by a 60 Hz frame pulse, and a priority pixel renderer.</li>
           </ul>
           <div class="tags"><span class="tag2">Verilog</span><span class="tag2">Vivado</span><span class="tag2">Artix-7</span><span class="tag2">FSMs</span></div>
         </div>
@@ -426,7 +426,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
   <div class="wrap">
     <div class="sec-head reveal"><span class="num">05</span><h2>Skills</h2></div>
     <div class="skills">
-      <div class="card skill reveal"><h4>Hardware Design</h4><ul><li>PCB design: KiCad</li><li>Signal integrity &amp; grounding</li><li>Power electronics, MOSFET &amp; gate drive</li><li>Analog circuit design</li><li>Li-ion charging &amp; protection</li></ul></div>
+      <div class="card skill reveal"><h4>Hardware Design</h4><ul><li>PCB design: KiCad, Altium</li><li>Signal integrity &amp; grounding</li><li>Power electronics, MOSFET &amp; gate drive</li><li>Analog circuit design</li><li>Li-ion charging &amp; protection</li></ul></div>
       <div class="card skill reveal"><h4>Simulation</h4><ul><li>LTspice / PSpice</li><li>PSCAD / EMTDC</li><li>PowerWorld</li><li>MATLAB / Simulink</li></ul></div>
       <div class="card skill reveal"><h4>Lab &amp; Fab</h4><ul><li>Oscilloscopes, function generators, DMMs</li><li>SMD &amp; through-hole soldering</li><li>Board bring-up &amp; debug</li><li>Gerbers / JLCPCB ordering</li><li>3D printing, Onshape</li></ul></div>
       <div class="card skill reveal"><h4>Code &amp; Digital</h4><ul><li>C, C++, Python</li><li>Verilog, Vivado (Artix-7)</li><li>Arduino, ESP32</li><li>RISC-V assembly</li><li>Git</li></ul></div>
