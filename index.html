@@ -18,7 +18,7 @@
   --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
@@ -42,7 +42,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
   radial-gradient(800px 400px at 85% 10%,rgba(232,163,61,.13),transparent 60%),
   linear-gradient(var(--line) 1px,transparent 1px) 0 0/40px 40px,
   linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 40px;opacity:.55;mask-image:linear-gradient(#000,transparent 95%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center;padding-top:80px;padding-bottom:80px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.35fr .85fr;gap:56px;align-items:center;padding-top:56px;padding-bottom:64px}
 .eyebrow{font-family:var(--mono);color:var(--copper);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
 h1{font-size:clamp(2.4rem,5.5vw,3.8rem);line-height:1.05;letter-spacing:-.02em;margin:12px 0 18px;font-weight:800}
 .lead{color:var(--muted);font-size:1.12rem;max-width:560px}
@@ -50,11 +50,7 @@ h1{font-size:clamp(2.4rem,5.5vw,3.8rem);line-height:1.05;letter-spacing:-.02em;m
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .chip{font-family:var(--mono);font-size:.78rem;padding:5px 10px;border-radius:6px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
-.hero-media{position:relative}
-.hero-media .car{border-radius:var(--radius);border:1px solid var(--line);aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.hero-media .me{position:absolute;left:-32px;bottom:-28px;width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 45%;border:4px solid var(--bg);box-shadow:0 0 0 2px var(--copper)}
-.hero-media .tag{position:absolute;right:14px;top:14px;background:rgba(11,15,20,.8);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:.75rem;color:var(--copper2)}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:48px}.hero-media{max-width:420px;margin:0 auto 20px}.hero-media .me{left:-10px}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:40px;gap:36px}}
 /* sections */
 section{padding:88px 0;border-bottom:1px solid var(--line)}
 section.alt{background:var(--bg2)}
@@ -150,11 +146,6 @@ ul.bul li::before{content:"";position:absolute;left:0;top:.68em;width:8px;height
 .contact p{max-width:560px;margin:14px auto 26px}
 .contact .cta{justify-content:center}
 footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
-.about{display:grid;grid-template-columns:300px 1fr;gap:44px;align-items:center}
-.about .portrait{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 0 0 6px var(--bg2),0 0 0 7px rgba(232,163,61,.5)}
-.about p{color:#c9d4df;margin-bottom:14px;font-size:1.05rem}
-.about .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-@media(max-width:760px){.about{grid-template-columns:1fr}.about .portrait{max-width:280px;margin:0 auto}}
 /* lightbox */
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:100;padding:24px;cursor:zoom-out}
 #lb.on{display:flex}
@@ -174,7 +165,26 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
 .gallery.stack{grid-template-columns:1fr;grid-template-rows:250px 230px;min-height:0;align-self:start}
 .gallery.stack img{height:100%;min-height:0}
 .exp{align-items:stretch}
+.exp .gallery{position:relative}.exp .gallery img{position:absolute;inset:0}
 .gallery img.contain{object-fit:contain;background:#1b1b1b}
+
+/* unified hero */
+.role{font-size:1.15rem;color:var(--text);font-weight:600;margin:-6px 0 18px}
+.role span{color:var(--muted);font-weight:500}
+.lead+.lead{margin-top:14px}
+.personal{color:var(--muted);font-size:.98rem;margin-top:14px;max-width:560px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.fact{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;padding:6px 12px;border-radius:999px;background:rgba(63,182,139,.1);border:1px solid rgba(63,182,139,.3);color:#bfe9d6}
+.fact.c{background:rgba(232,163,61,.1);border-color:rgba(232,163,61,.3);color:var(--copper2)}
+.hero-photo{position:relative;max-width:350px;justify-self:end;width:100%}
+.hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:20px;border:1px solid var(--line);box-shadow:0 0 0 6px var(--bg),0 0 0 7px rgba(232,163,61,.55),0 30px 80px rgba(0,0,0,.55)}
+.hero-photo .now{position:absolute;left:-28px;bottom:26px;background:rgba(16,22,29,.94);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.45);max-width:250px}
+.hero-photo .now .k{font-family:var(--mono);font-size:.68rem;color:var(--green);letter-spacing:.06em;text-transform:uppercase}
+.hero-photo .now .t{font-size:.86rem;color:var(--text);line-height:1.4;margin-top:3px}
+@media(max-width:860px){.hero-photo{justify-self:center;max-width:300px;order:-1}.hero-photo .now{left:-12px}}
+a.stat{display:block;transition:background .2s}
+a.stat:hover{background:#18212b}
+a.stat .go{font-family:var(--mono);font-size:.72rem;color:var(--copper);margin-top:6px;opacity:.75}
 </style>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0f14'/><text x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23e8a33d' text-anchor='middle'>HM</text></svg>">
 </head>
@@ -184,12 +194,12 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
   <div class="wrap">
     <a href="#top" class="logo">hadi<span>.mirza</span></a>
     <div class="links">
-      <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#load-slammer">Load Slammer</a>
       <a href="#projects">Projects</a>
       <a href="#coursework">Coursework</a>
       <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
     </div>
     <a class="btn" href="assets/Hadi_Mirza_Resume.pdf" target="_blank">Resume ↗</a>
   </div>
@@ -198,49 +208,36 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Electrical Engineering · UC Santa Cruz · Class of 2027</div>
+      <div class="eyebrow">Electrical Engineer · PCB &amp; Power Electronics</div>
       <h1>Hadi Mirza</h1>
-      <p class="lead">I design <b>PCBs and power electronics</b>, from the first schematic to bring-up on the bench with a scope. On <b>Formula Slug</b>, UCSC's electric race car team, I build power and test hardware: a load-step tester for the FS5 car and the gate-drive power stage for the FS6 inverter.</p>
+      <p class="role">B.S. Electrical Engineering, UC Santa Cruz <span>· June 2027</span></p>
+      <p class="lead">I design <b>PCBs and power electronics</b>, from the first schematic to bring-up on the bench with a scope. I like the moment a design meets reality: picking parts, laying out the board, then checking it does what the math said it would.</p>
+      <p class="lead">On <b>Formula Slug</b>, UCSC's electric race car team, I'm designing a load-step tester for the FS5 car and the gate-drive power stage for the FS6 inverter. On my own time I design boards end to end: a <b>whiteboard-drawing robot</b> controller, a <b>low-power haptic alarm</b>, and a board that makes <b>ground bounce</b> visible on a scope.</p>
+      <p class="personal">Away from the bench, I play basketball, collect fragrances (my current favorite is Tom Ford Ombré Leather), and keep my parents mildly upset with my blonde hair.</p>
+      <div class="facts"><span class="fact">● Open to full-time roles, June 2027</span><span class="fact c">US Citizen</span><span class="fact c">Bay Area · open to relocate</span></div>
       <div class="cta">
-        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn primary" href="assets/Hadi_Mirza_Resume.pdf" target="_blank">Download resume ↓</a>
+        <a class="btn" href="#projects">View projects</a>
         <a class="btn" href="mailto:hadim5296@gmail.com">Email</a>
         <a class="btn" href="https://www.linkedin.com/in/hadi-mirza-b69a8b301/" target="_blank">LinkedIn</a>
         <a class="btn" href="https://github.com/Hadi229" target="_blank">GitHub</a>
       </div>
-      <div class="chips">
-        <span class="chip">KiCad</span><span class="chip">LTspice</span><span class="chip">Power electronics</span><span class="chip">Gate drive</span><span class="chip">Li-ion power</span><span class="chip">ESP32</span><span class="chip">Verilog</span><span class="chip">Oscilloscope bring-up</span>
-      </div>
     </div>
-    <div class="hero-media">
-      <img class="car" src="assets/img/fs-car-1.jpg" alt="Hadi wiring the Formula Slug electric race car" data-cap="Wiring on the Formula Slug car in the shop">
-      <span class="tag">FORMULA SLUG · FSAE EV</span>
-      <img class="me" src="assets/img/portrait.jpg" alt="Hadi Mirza">
+    <div class="hero-photo">
+      <img src="assets/img/portrait.jpg" alt="Portrait of Hadi Mirza" data-cap="Hadi Mirza">
+      <div class="now"><div class="k">● Now</div><div class="t">Formula Slug: FS5 Load Slammer and FS6 inverter gate drive</div></div>
     </div>
   </div>
 </header>
 
 <div class="wrap">
   <div class="stats card" style="border-radius:0 0 var(--radius) var(--radius);border-top:0">
-    <div class="stat"><div class="v">2 yrs</div><div class="l">On Formula Slug's EV electrical team</div></div>
-    <div class="stat"><div class="v">~12 A</div><div class="l">Load step: 25% of a 50 A converter</div></div>
-    <div class="stat"><div class="v">~392 mV</div><div class="l">Ground bounce measured on a board I built</div></div>
-    <div class="stat"><div class="v">~30 µA</div><div class="l">Estimated sleep current, POBO version 2</div></div>
+    <a class="stat" href="#experience"><div class="v">2 yrs</div><div class="l">On Formula Slug's EV electrical team</div><div class="go">Experience →</div></a>
+    <a class="stat" href="#load-slammer"><div class="v">~12 A</div><div class="l">Load step: 25% of a 50 A converter</div><div class="go">Load Slammer →</div></a>
+    <a class="stat" href="#ground-bounce"><div class="v">~392 mV</div><div class="l">Ground bounce measured on a board I built</div><div class="go">Ground bounce →</div></a>
+    <a class="stat" href="#pobo"><div class="v">~30 µA</div><div class="l">Estimated sleep current, POBO version 2</div><div class="go">POBO →</div></a>
   </div>
 </div>
-
-<!-- ABOUT -->
-<section id="about" class="alt">
-  <div class="wrap about reveal">
-    <img class="portrait" src="assets/img/portrait.jpg" alt="Portrait of Hadi Mirza" data-cap="Hadi Mirza">
-    <div>
-      <div class="sec-head" style="margin-bottom:18px"><span class="num">00</span><h2>About me</h2></div>
-      <p>I'm Hadi, an Electrical Engineering senior at UC Santa Cruz. The part of hardware I like most is where a schematic meets reality: picking parts, laying out the board, then putting it under a scope to see if it does what the math said it would.</p>
-      <p>Most of my time goes to <b style="color:var(--text)">Formula Slug</b>, where I work on power electronics for our electric race car. On my own time I design boards end to end: a battery-powered pillow alarm, a controller for a whiteboard-drawing robot, and a board that makes ground bounce visible on a scope.</p>
-      <p>Away from the bench, I play basketball, collect fragrances (my current favorite is Tom Ford Ombré Leather), and keep my parents mildly upset with my blonde hair.</p>
-      <div class="facts"><span class="chip">📍 Santa Cruz / Bay Area</span><span class="chip">🎓 B.S. EE, June 2027</span><span class="chip">🇺🇸 US Citizen</span></div>
-    </div>
-  </div>
-</section>
 
 <!-- EXPERIENCE -->
 <section id="experience">
@@ -258,7 +255,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
         <div class="tags"><span class="tag2">KiCad 10</span><span class="tag2">Power electronics</span><span class="tag2">Gate drive</span><span class="tag2">Design reviews</span></div>
       </div>
       <div class="gallery" style="grid-template-columns:1fr">
-        <img src="assets/img/fs-car-2.jpg" alt="Formula Slug car cockpit and roll hoop" data-cap="Formula Slug car: cockpit and main hoop">
+        <img src="assets/img/fs-car-1.jpg" style="object-position:50% 40%" alt="Hadi wiring the Formula Slug electric race car" data-cap="Wiring on the Formula Slug car in the shop">
       </div>
     </div>
   </div>
@@ -326,7 +323,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
         <img class="contain" src="assets/img/robot-drivers-sch.jpg" alt="Stepper driver schematic sheet" style="background:#f4f1ea" data-cap="Drivers sheet: four TMC2209 StepSticks on one shared UART (addresses 0 to 3) with their motor connectors">
       </div>
 
-      <article class="card proj reveal">
+      <article class="card proj reveal" id="ground-bounce">
         <div class="pm quad">
           <img src="assets/img/gb-setup.jpg" alt="Assembled ground bounce detector PCB" data-cap="Assembled, hand-soldered board with SMA test points">
           <img src="assets/img/gb-scope.jpg" alt="Oscilloscope showing ground bounce" data-cap="19.6 mV on the scope through a 20:1 divider, so about 392 mV of ground bounce on the chip">
@@ -334,7 +331,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
           <img src="assets/img/gb-layout.jpg" alt="Ground bounce detector PCB layout" data-cap="2-layer layout, 57 × 47 mm, ground pours on both sides">
         </div>
         <div class="pb">
-          <div class="meta"><h3>Ground Bounce Detector</h3><span class="date">Summer 2026</span></div>
+          <div class="meta"><h3>Ground Bounce EMI Detector</h3><span class="date">Summer 2026</span></div>
           <p>When many outputs switch at once, their current rushes through the package's bond wires and the chip's internal ground jumps by L·di/dt. My partner and I built a board to make that happen on purpose and measure it.</p>
           <ul class="bul">
             <li>I drew the schematic, routed the 2-layer board and hand-soldered every part.</li>
@@ -362,14 +359,14 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
         </div>
       </article>
 
-      <article class="card proj reveal">
+      <article class="card proj reveal" id="pobo">
         <div class="pm three">
           <img src="assets/img/pobo-rev2-exploded.jpg" alt="Exploded 3D render of POBO version 2: lid, populated PCB, base with battery and motors" data-cap="Version 2 exploded view: flexure-button lid, 59 × 37 mm board, base with the 1000 mAh LiPo and two coin motors">
           <img src="assets/img/pobo-v2-3d.jpg" alt="POBO version 2 PCB in KiCad 3D view" data-cap="Version 2 board in KiCad 3D view: ESP32-C3 module with the antenna at the board edge">
           <img src="assets/img/pobo-pcb.jpg" alt="Fabricated POBO version 1 carrier PCB" data-cap="Version 1: fabricated ESP32 dev kit carrier board, the starting point for the redesign">
         </div>
         <div class="pb">
-          <span class="badge">● VERSION 2 DESIGN COMPLETE · ENCLOSURE BUILT · BOARDS ORDERED OVER WINTER BREAK</span>
+          <span class="badge">● VERSION 2 DESIGN COMPLETE · ENCLOSURE BUILT · ORDERING BOARDS OVER WINTER BREAK</span>
           <div class="meta"><h3>POBO: Silent Haptic Pillow Alarm</h3><span class="date">Fall 2026 – Present</span></div>
           <p>My alarm kept waking my roommates, so I built one that vibrates your pillow instead. A phone sets the alarm over Bluetooth, and the board keeps time and wakes you on its own.</p>
           <ul class="bul">
@@ -408,9 +405,9 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
     <div class="sec-head reveal"><span class="num">04</span><h2>Relevant Coursework</h2></div>
     <p class="muted reveal" style="margin:-18px 0 26px;max-width:680px">B.S. Electrical Engineering, UC Santa Cruz (expected June 2027). Each course below lists the tools I've used hands-on.</p>
     <div class="courses">
-      <div class="card course now reveal"><span class="code">ECE 172 <span class="now-pill">NOW</span></span><h4>Advanced Analog Integrated Circuits</h4><p>MOSFET models, single-stage and differential amplifiers, current mirrors, frequency response.</p><div class="tools"><span>LTspice</span><span>PSpice</span><span>SPICE models</span></div></div>
-      <div class="card course now reveal"><span class="code">ECE 175 / 175L <span class="now-pill">NOW</span></span><h4>Energy Generation &amp; Control + Lab</h4><p>Three-phase power, transformers, synchronous machines, transmission lines, power flow, faults.</p><div class="tools"><span>PSCAD/EMTDC</span><span>PowerWorld</span><span>MATLAB/Simulink</span></div></div>
-      <div class="card course now reveal"><span class="code">ECE 129A–C <span class="now-pill">NOW</span></span><h4>Senior Capstone Project</h4><p>Year-long, industry-sponsored team project: an autonomous robot that maps gas concentration across an area.</p><div class="tools"><span>Systems design</span><span>Gantt planning</span><span>Design reviews</span></div></div>
+      <div class="card course now reveal"><span class="code">ECE 172 <span class="now-pill">FALL 2026</span></span><h4>Advanced Analog Integrated Circuits</h4><p>MOSFET models, single-stage and differential amplifiers, current mirrors, frequency response.</p><div class="tools"><span>LTspice</span><span>PSpice</span><span>SPICE models</span></div></div>
+      <div class="card course now reveal"><span class="code">ECE 175 / 175L <span class="now-pill">FALL 2026</span></span><h4>Energy Generation &amp; Control + Lab</h4><p>Three-phase power, transformers, synchronous machines, transmission lines, power flow, faults.</p><div class="tools"><span>PSCAD/EMTDC</span><span>PowerWorld</span><span>MATLAB/Simulink</span></div></div>
+      <div class="card course now reveal"><span class="code">ECE 129A–C <span class="now-pill">IN PROGRESS</span></span><h4>Senior Capstone Project</h4><p>Year-long, industry-sponsored team project: an autonomous robot that maps gas concentration across an area.</p><div class="tools"><span>Systems design</span><span>Gantt planning</span><span>Design reviews</span></div></div>
       <div class="card course reveal"><span class="code">ECE 173</span><h4>High-Speed Digital Design</h4><p>Transmission lines, terminations, ground bounce, crosstalk, grounding, shielding, and EMC.</p><div class="tools"><span>PCB design</span><span>Oscilloscope</span><span>SI/EMI</span></div></div>
       <div class="card course reveal"><span class="code">ECE 171 / 171L</span><h4>Analog Electronics + Lab</h4><p>BJT and MOSFET amplifier design, biasing, op-amp circuits, and bench characterization.</p><div class="tools"><span>PSpice</span><span>Keysight scopes</span><span>Breadboarding</span></div></div>
       <div class="card course reveal"><span class="code">ECE 101 / 101L</span><h4>Signals &amp; Systems + Lab</h4><p>LTI systems, convolution, Fourier and Laplace transforms, sampling and modulation.</p><div class="tools"><span>MATLAB</span><span>Python</span></div></div>
@@ -436,7 +433,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
 </section>
 
 <!-- CONTACT -->
-<section class="contact alt" style="border-bottom:0">
+<section class="contact alt" id="contact" style="border-bottom:0">
   <div class="wrap reveal">
     <div class="eyebrow">Open to full-time roles starting June 2027</div>
     <h2 style="margin-top:10px">Let's build something.</h2>
