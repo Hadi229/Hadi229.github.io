@@ -185,6 +185,9 @@ footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
 a.stat{display:block;transition:background .2s}
 a.stat:hover{background:#18212b}
 a.stat .go{font-family:var(--mono);font-size:.72rem;color:var(--copper);margin-top:6px;opacity:.75}
+.gallery.flyback{display:flex;flex-direction:column;justify-content:flex-end;background:#c0c0c0;min-height:0;gap:0}
+.exp .gallery.flyback img{position:static;width:100%;height:auto;object-fit:contain;flex:none}
+.exp .gallery.flyback img:first-child{flex:1 1 0;min-height:200px;height:0;padding:10px 6px}
 </style>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0f14'/><text x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23e8a33d' text-anchor='middle'>HM</text></svg>">
 </head>
@@ -250,12 +253,13 @@ a.stat .go{font-family:var(--mono);font-size:.72rem;color:var(--copper);margin-t
         <ul class="bul">
           <li>Leading KiCad design of the <b>FS5 Load Slammer</b>, a ~12 A load-step tester (25% of rating) that measures the transient response of the team's 12 V, 50 A DC-DC converter. Schematic and 2-layer PCB done; boards get ordered over winter break (<a href="#load-slammer" style="color:var(--copper2)">details below</a>).</li>
           <li>Replaced an earlier closed-loop linear op-amp design with <b>hard switching</b> after calculating up to ~240 W of linear-mode MOSFET dissipation, keeping the FET inside its safe operating area.</li>
-          <li>Designing the <b>gate-drive power stage</b> for a custom <b>dual hub-motor inverter</b> for the upcoming FS6 car, including a <b>single flyback supply</b> to replace six $20 isolated modules.</li>
+          <li>Designing the <b>gate-drive power stage</b> for a custom <b>dual hub-motor inverter</b> for the upcoming FS6 car, including a <b>single flyback supply</b> to replace six $20 isolated modules, now simulating it in LTspice (an LT8302 flyback making +15 V / −9 V gate-drive rails from 12 V).</li>
         </ul>
         <div class="tags"><span class="tag2">KiCad 10</span><span class="tag2">Power electronics</span><span class="tag2">Gate drive</span><span class="tag2">Design reviews</span></div>
       </div>
-      <div class="gallery" style="grid-template-columns:1fr">
-        <img src="assets/img/loadslammer-pcb-top.jpg" style="object-fit:contain;background:#0d1017;padding:18px" alt="FS5 Load Slammer PCB, top view" data-cap="FS5 Load Slammer PCB, top view: 48.5 × 42 mm, 2-layer. Power input on the left, MOSFET and gate driver in the middle, Kelvin current-sense BNC at bottom right">
+      <div class="gallery flyback">
+        <img src="assets/img/fs6-flyback-sch.jpg" alt="LTspice schematic of the FS6 gate-drive flyback supply using an LT8302" data-cap="FS6 gate-drive supply in LTspice: LT8302 flyback from 12 V with a 3:1 transformer; a 9.1 V Zener splits the output into +15 V and −9 V gate-drive rails">
+        <img src="assets/img/fs6-flyback-wave.jpg" alt="Simulated startup of the +15 V and −9 V rails" data-cap="Simulated startup: +15 V rail (blue) and −9 V rail (green) settle by about 11 ms, swept across several loads on the negative rail">
       </div>
     </div>
   </div>
